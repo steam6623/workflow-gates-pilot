@@ -1,0 +1,69 @@
+name: "任务单 / Task"
+description: "一张任务单走到底：目标、非目标、验收、负责人、证据"
+title: "[任务] "
+labels: ["task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **只填一张真实任务。** 没写验收标准的不开工；完成后必须附证据。
+  - type: input
+    id: owner
+    attributes:
+      label: "负责人（role_id 或 session_id）"
+      description: "写角色或会话 ID，不要写窗口昵称"
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: "目标：要做什么，为什么"
+    validations:
+      required: true
+  - type: textarea
+    id: non_goals
+    attributes:
+      label: "非目标：明确不做什么"
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "验收标准（每行一条，可逐项勾选）"
+      description: "QA 将按同一张清单验收"
+      placeholder: |
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "证据要求（命令 / 日志 / 截图 / commit）"
+    validations:
+      required: true
+  - type: input
+    id: base
+    attributes:
+      label: "基线 commit"
+  - type: dropdown
+    id: priority
+    attributes:
+      label: "优先级"
+      options:
+        - P0
+        - P1
+        - P2
+        - P3
+    validations:
+      required: true
+  - type: dropdown
+    id: risk
+    attributes:
+      label: "风险"
+      options:
+        - 低
+        - 中
+        - 高
+        - 未知
+  - type: textarea
+    id: notes
+    attributes:
+      label: "补充 / 相关链接"
