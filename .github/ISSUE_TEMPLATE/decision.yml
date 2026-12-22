@@ -1,0 +1,65 @@
+name: "待拍单 / Decision"
+description: "需要老板（或唯一决定人）选择：选项、建议、版本"
+title: "[待拍] "
+labels: ["decision"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **一项决定一张单。** 待拍不再挤进“≤3 条”的简报；结案后在 comment 写清「选了 A/B + 时间」，并链接实施任务单。
+  - type: textarea
+    id: question
+    attributes:
+      label: "要决定什么（一句话）"
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: "选项"
+      description: "A / B / C 各一行，说明代价"
+      placeholder: |
+        A ...
+        B ...
+    validations:
+      required: true
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: "PM 建议（选哪个，为什么）"
+    validations:
+      required: true
+  - type: input
+    id: decider
+    attributes:
+      label: "唯一决定人"
+      description: "老板 / 指定角色"
+      placeholder: "老板"
+    validations:
+      required: true
+  - type: input
+    id: rev
+    attributes:
+      label: "提案版本 rev（hash 或序号）"
+      description: "改一次内容，rev 加一；旧批准失效"
+    validations:
+      required: true
+  - type: dropdown
+    id: blocking
+    attributes:
+      label: "是否阻塞"
+      options:
+        - "阻塞（不进下一环节）"
+        - "不阻塞（可并行）"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "证据 / 链接"
+    validations:
+      required: true
+  - type: textarea
+    id: consequence
+    attributes:
+      label: "选 A / 选 B 的后果"
