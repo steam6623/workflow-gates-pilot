@@ -5,6 +5,8 @@ import sys
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
+if not (ROOT / '.github' / 'ISSUE_TEMPLATE').is_dir():
+    ROOT = Path(__file__).resolve().parents[1]
 FORMS = ROOT / '.github' / 'ISSUE_TEMPLATE'
 EXPECTED = {'task.yml', 'decision.yml', 'incident.yml'}
 
