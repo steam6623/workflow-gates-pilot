@@ -1,0 +1,48 @@
+name: "事故单 / Incident"
+description: "先冻结、再补报；只写可核事实与处置选项"
+title: "[事故] "
+labels: ["incident"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **先冻结，再补报。** 只写能核对的事实；未核实就标「未核实」；撤回/作废只追加记录，不改历史。
+  - type: textarea
+    id: summary
+    attributes:
+      label: "一句话事实"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "证据链接（行号 / 日志 / 截图 / 会话）"
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: "影响范围（只写已确认的事实）"
+    validations:
+      required: true
+  - type: dropdown
+    id: confirmed
+    attributes:
+      label: "是否已核实"
+      options:
+        - "已核实"
+        - "未核实（待验证）"
+    validations:
+      required: true
+  - type: textarea
+    id: fixes
+    attributes:
+      label: "处置选项 A / B 与建议"
+  - type: input
+    id: owner
+    attributes:
+      label: "负责人 / 复核人"
+  - type: textarea
+    id: supersedes
+    attributes:
+      label: "作废 / 撤回记录（只能追加）"
